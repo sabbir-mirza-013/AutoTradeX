@@ -1,0 +1,66 @@
+/* Basic styling */
+:root{
+    --primary-background: #2A2B3Dff;
+    --secondary-background: #252636ff;
+    --border-color:rgb(62, 64, 94);
+    --float-background: #313348ff;
+    --text-color: #D1D5D8ff;
+    --indian-red: #B76D68;
+}
+body {
+    font-family: sans-serif;
+    margin: 20px;
+    background-color: var(--primary-background);
+    color: var(--text-color);
+  }
+  
+  /* Form container */
+  .add-car-form {
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 4px;
+    max-width: 600px;
+    margin: 0 auto;  /* Center the form horizontally */
+  }
+  
+  /* Form elements */
+  .form-group {
+    margin-bottom: 15px;
+    background-color: #a82020;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #f7f2f2;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  
+  /* Improve input field styling */
+  input[type="text"],
+  input[type="number"],
+  select {
+    font-size: 16px;
+  }
+  
+  button {
+    background-color: #4CAF50;
+    color: rgb(146, 136, 136);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;  /* Add hover effect */
+  }
+  
+  button:hover {
+    background-color: #45a049;
+  }
+  

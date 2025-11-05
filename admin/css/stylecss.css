@@ -1,0 +1,105 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+    padding: 0;
+	font-family: "Poppins", sans-serif;
+}
+
+.wrapper{
+    margin: 0 auto;
+    padding: 10%;
+}
+
+.logo{
+    width: 5%;
+}
+
+.menu{
+    background: linear-gradient(140deg, #29162b, #130f29);
+    height: 8vh;
+
+}
+
+h1 {
+    margin-bottom: 30px; /* Adjust pixel value for desired space */
+    color: black;
+  }
+
+  body {
+    background-color: white;
+  }
+
+.main-content{
+    background-color: white;
+    height: 100vh;
+}
+
+.tbl-full{
+    width: 100%;
+
+}
+
+
+.tbl-30{
+    width: 50%;
+}
+
+table tr th{
+    border-bottom: 1px solid black;
+    padding: 1%;
+    text-align: left;
+
+}
+
+table tr td{
+    padding: 1%;
+    text-align: center;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.btn{
+    height: 30px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 90px;
+}
+
+.btn-emp{
+    height: 40px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 100px;
+    text-align: center;
+}
+
+.btn-primary{
+    height: 30px;
+    background-color: red;
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 90px;
+}
+
+.btn-search{
+    height: 35px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 15px;
+    color: #fff;
+    width: 100px;
+}
+
+
+.footer{
+    background: linear-gradient(140deg, #29162b, #130f29);
+    color: #b39ec0;
+}
+

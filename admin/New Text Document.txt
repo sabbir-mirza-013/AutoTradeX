@@ -1,0 +1,172 @@
+<?php
+session_start();
+
+// Check if user is logged in and redirect if not
+if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
+  header("Location: user_login.php");
+  exit;
+}
+
+// Database connection details (replace with your actual credentials)
+$servername = "localhost";
+$username = "your_username";
+$password = "your_password";
+$dbname = "car_showroom";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+}
+
+// Function to display customer data in a table row (replace with your actual logic)
+function displayCustomer($customer) {
+  echo "<tr>
+      <td>{$customer['id']}</td>
+      <td>{$customer['name']}</td>
+      <td>{$customer['email']}</td>
+      <td>{$customer['phone']}</td>
+      <td></td>
+    </tr>";
+}
+
+// Function to display vehicle data in a table row (replace with your actual logic)
+function displayVehicle($vehicle) {
+  echo "<tr>
+      <td>{$vehicle['id']}</td>
+      <td>{$vehicle['make']}</td>
+      <td>{$vehicle['model']}</td>
+      <td>{$vehicle['year']}</td>
+      <td>{$vehicle['price']}</td>
+      <td>{$vehicle['image']}</td>
+      <td></td>
+    </tr>";
+}
+
+// Fetch customer data from database (replace with your actual query)
+$sql = "SELECT * FROM customers";
+$result = $conn->query($sql);
+
+// Fetch vehicle data from database (replace with your actual query)
+$sql = "SELECT * FROM vehicles";
+$vehicleResult = $conn->query($sql);
+
+$conn->close();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Showroom Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Car Showroom Admin Panel</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="#customers">Customers</a></li>
+      <li><a href="#vehicles">Vehicles</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="customers">
+      <h2>Customers</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          if ($result->num_rows > 0) {
+            while ($customer = $result->fetch_assoc()) {
+              displayCustomer($customer);
+            }
+          } else {
+            echo "No customers found";
+          }
+          ?>
+        </tbody>
+      </table>
+      <button onclick="showCustomerForm()">Add Customer</button>
+    </section>
+    <section id="vehicles">
+      <h2>Vehicles</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Make</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          if ($vehicleResult->num_rows > 0) {
+            while ($vehicle = $vehicleResult->fetch_assoc()) {
+              displayVehicle($vehicle);
+            }
+          } else {
+            echo "No vehicles found";
+          }
+          ?>
+        </tbody>
+      </table>
+      <button onclick="showVehicleForm()">Add Vehicle</button>
+    </section>
+    <form id="customerForm" style="display: none;">
+      <h2>Add Customer</h2>
+      <label for="customerName">Name:</label>
+      <input type="text" id="customerName" required>
+      <label for="customerEmail">Email:</label>
+      <input type="email" id="customerEmail" required>
+      <label for="customerPhone">Phone:</label>
+      <input type="tel" id="customerPhone" required>
+      <button type="button" onclick="saveCustomer()">Save Customer</button>
+    </form>
+    <form id="vehicleForm" style="display: none;">
+    <h2>Add Customer</h2>
+            <label for="customerName">Name:</label>
+            <input type="text" id="customerName" required>
+            <label for="customerEmail">Email:</label>
+            <input type="email" id="customerEmail" required>
+            <label for="customerPhone">Phone:</label>
+            <input type="tel" id="customerPhone" required>
+            <button type="button" onclick="saveCustomer()">Save Customer</button>
+        </form>
+        <form id="vehicleForm" style="display: none;">
+            <h2>Add Vehicle</h2>
+            <label for="vehicleMake">Make:</label>
+            <input type="text" id="vehicleMake" required>
+            <label for="vehicleModel">Model:</label>
+            <input type="text" id="vehicleModel" required>
+            <label for="vehicleYear">Year:</label>
+            <input type="number" id="vehicleYear" min="2000" required>
+            <label for="vehiclePrice">Price:</label>
+            <input type="number" id="vehiclePrice" step="0.01" required>
+            <label for="vehicleImage">Image URL:</label>
+            <input type="url" id="vehicleImage" required>
+            <button type="button" onclick="saveVehicle()">Save Vehicle</button>
+        </form>
+    </main>
+    <script>
+        // This is a placeholder for Javascript functionality to:
+        // 1. Fetch customer and vehicle data from a server (or database) and populate the tables.
+        // 2. Implement functionality for the "Add Customer" and "Add Vehicle" buttons to show/hide the respective forms.
+        // 3. Implement functionality for the "saveCustomer" and "saveVehicle" functions to send data to the server (or database) to create new entries.  
+    </script>
+</body>
+</html>

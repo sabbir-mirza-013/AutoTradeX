@@ -1,0 +1,141 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+    padding: 0;
+	font-family: "Poppins", sans-serif;
+}
+
+.wrapper{
+    margin: 0 auto;
+    padding: 0.5%;
+}
+
+.logo{
+    width: 5%;
+}
+
+.menu{
+    background: linear-gradient(140deg, #29162b, #130f29);
+    height: 8vh;
+
+}
+
+h1 {
+    margin-bottom: 30px; /* Adjust pixel value for desired space */
+    color: black;
+  }
+
+  body {
+    background-color: white;
+  }
+
+.main-content{
+    background-color: white;
+    height: 100vh;
+}
+
+.tbl-full{
+    width: 100%;
+}
+
+
+.tbl-full tr th:nth-child(4),  /* Target 4th column (Queries) */
+.tbl-full tr td:nth-child(4) {
+  width: 35%;  /* Set width to 30% of table width */
+}
+
+.tbl-full tr th:nth-child(5),  /* Target 5th column (Responses) */
+.tbl-full tr td:nth-child(5) {
+  width: 45%;  /* Set width to 40% of table width */
+}
+
+.tbl-full tr th:nth-child(3),  /* Target 5th column (Responses) */
+.tbl-full tr td:nth-child(3) {
+  width: 20%;  /* Set width to 40% of table width */
+}
+
+.tbl-full tr th:nth-child(1),  /* Target 5th column (Responses) */
+.tbl-full tr td:nth-child(1) {
+  width: 5%;  /* Set width to 40% of table width */
+}
+
+.tbl-full tr th:nth-child(2),  /* Target 5th column (Responses) */
+.tbl-full tr td:nth-child(2) {
+  width: 8%;  /* Set width to 40% of table width */
+}
+
+table tr th,
+table tr td {
+  /* Inherit styles from parent rule */
+  padding: 1%;
+  border-bottom: 1px solid black;
+  text-align: center;
+  border-right: 1px solid black;
+}
+
+
+
+.tbl-30{
+    width: 60%;
+}
+
+table tr th{
+    border-bottom: 1px solid black;
+    padding: 1%;
+    text-align: left;
+
+}
+
+table tr td{
+    padding: 1%;
+    text-align: center;
+    border-right: 1px solid black;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.btn{
+    height: 30px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 90px;
+}
+
+.btn-emp{
+    height: 30px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 100px;
+    text-align: center;
+}
+
+.btn-primary{
+    height: 30px;
+    background-color: red;
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 90px;
+}
+
+.btn-search{
+    height: 22px;
+    background: rgba(76,68,182,0.808);
+    border: 0;
+    border-radius: 5px;
+    color: #fff;
+    width: 45px;
+}
+
+
+.footer{
+    background: linear-gradient(140deg, #29162b, #130f29);
+    color: #b39ec0;
+}
+

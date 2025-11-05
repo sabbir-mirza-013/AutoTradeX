@@ -1,0 +1,90 @@
+form{
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: var(--float-background);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    
+}
+.form-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+}
+.form-group{
+    display: flex;
+    flex-direction: column;
+}
+.form-group label{
+    font-size: 14px;
+    color: var(--indian-red);
+}
+.form-group input{
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background-color: var(--secondary-background);
+    border: 1px solid var(--border-color);
+    width: auto;
+}
+.form-group input[type = number]::-webkit-inner-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+
+}
+.form-group input[type = file]::-webkit-file-upload-button{
+    background-color: var(--secondary-background);
+    border: none;
+    color: var(--indian-red);
+    width: auto;
+    cursor: pointer;
+    
+}
+.form-group input[type = file]::-webkit-file-upload-button:hover{
+    color: white;
+}
+
+.form-group input:active, .form-group input:focus{
+    outline: none;
+    border: 1px solid var(--indian-red);
+}
+.form-group select{
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background-color: var(--secondary-background);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.form-group select option{
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background-color: var(--secondary-background);
+    border: 1px solid var(--border-color);
+}
+
+form button{
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 10px 0;
+    background-color: var(--indian-red);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.status-box{
+    padding: 10px;
+    border-radius: 5px;
+    background-color: var(--float-background);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.status-box .success{
+    color: var(--indian-red);
+}   
